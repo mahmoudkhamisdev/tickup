@@ -13,7 +13,6 @@ import {
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Pressable, ScrollView, Text, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useCSSVariable } from 'uniwind';
 import { Header } from '../src/components/navigation/Header';
@@ -395,10 +394,7 @@ export default function CreateTaskScreen() {
         }}
       >
         {/* Centered Vivid Orange Daisy Icon Picker + Floating Edit Pencil Badge */}
-        <Animated.View
-          entering={FadeInDown.delay(40).springify().damping(16)}
-          className="items-center justify-center my-4"
-        >
+        <View className="items-center justify-center my-4">
           <Pressable
             onPress={() => openPicker('icon')}
             accessibilityRole="button"
@@ -415,10 +411,10 @@ export default function CreateTaskScreen() {
               <Pencil size={15} color={String(fgColor ?? '')} strokeWidth={2.4} />
             </View>
           </Pressable>
-        </Animated.View>
+        </View>
 
         {/* Tall White Multiline Title Card ("Enter new title...") */}
-        <Animated.View entering={FadeInDown.delay(90).springify().damping(18)}>
+        <View>
           <ControlledInput
             control={control}
             name="title"
@@ -426,10 +422,10 @@ export default function CreateTaskScreen() {
             multiline
             inputClassName="min-h-[116px] rounded-xl text-md font-display shadow-sm"
           />
-        </Animated.View>
+        </View>
 
         {/* Split Start Date / End Date Card with Vertical Divider */}
-        <Animated.View entering={FadeInDown.delay(140).springify().damping(18)}>
+        <View>
           <Card size="sm" className="rounded-xl px-3.5 py-3">
             <View className="flex-row items-center">
               {/* Start Date */}
@@ -476,10 +472,10 @@ export default function CreateTaskScreen() {
               </Pressable>
             </View>
           </Card>
-        </Animated.View>
+        </View>
 
         {/* Time Selector Row ("Anytime") */}
-        <Animated.View entering={FadeInDown.delay(190).springify().damping(18)}>
+        <View>
           <Pressable onPress={() => openPicker('timeSlot')}>
             <Card size="sm" className="rounded-xl px-3.5 py-3">
               <View className="flex-row items-center justify-between">
@@ -504,10 +500,10 @@ export default function CreateTaskScreen() {
               </View>
             </Card>
           </Pressable>
-        </Animated.View>
+        </View>
 
         {/* Priority Selector Row ("Normal") */}
-        <Animated.View entering={FadeInDown.delay(240).springify().damping(18)}>
+        <View>
           <Pressable onPress={() => openPicker('priority')}>
             <Card size="sm" className="rounded-xl px-3.5 py-3">
               <View className="flex-row items-center justify-between">
@@ -532,10 +528,10 @@ export default function CreateTaskScreen() {
               </View>
             </Card>
           </Pressable>
-        </Animated.View>
+        </View>
 
         {/* Repeat Selector Row ("Daily") */}
-        <Animated.View entering={FadeInDown.delay(290).springify().damping(18)}>
+        <View>
           <Pressable onPress={() => openPicker('repeat')}>
             <Card size="sm" className="rounded-xl px-3.5 py-3">
               <View className="flex-row items-center justify-between">
@@ -560,7 +556,7 @@ export default function CreateTaskScreen() {
               </View>
             </Card>
           </Pressable>
-        </Animated.View>
+        </View>
       </ScrollView>
 
       {/* Bottom Sticky Golden CTA — Transitions from muted disabled yellow to full saturated gold */}

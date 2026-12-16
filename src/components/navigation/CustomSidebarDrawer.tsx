@@ -75,7 +75,7 @@ export function CustomSidebarDrawer({
   const primaryItems = [
     {
       label: 'Today’s Garden',
-      href: '/(drawer)/(tabs)',
+      href: '/(drawer)',
       active: pathname === '/' || pathname === '/index',
       Icon: Home,
       badge: pendingTodayCount > 0 ? String(pendingTodayCount) : undefined,
@@ -88,13 +88,13 @@ export function CustomSidebarDrawer({
     },
     {
       label: 'Focus Mode',
-      href: '/(drawer)/(tabs)/focus',
+      href: '/(drawer)/focus',
       active: pathname === '/focus',
       Icon: Timer,
     },
     {
       label: 'Quests & Badges',
-      href: '/(drawer)/(tabs)/stats',
+      href: '/(drawer)/stats',
       active: pathname === '/stats',
       Icon: Trophy,
     },
@@ -110,7 +110,7 @@ export function CustomSidebarDrawer({
     },
     {
       label: 'Profile & Companion',
-      href: '/(drawer)/(tabs)/profile',
+      href: '/(drawer)/profile',
       active: pathname === '/profile',
       Icon: UserRound,
     },

@@ -1,17 +1,8 @@
-import {
-  BottomSheetBackdrop,
-  BottomSheetModal,
-  BottomSheetScrollView,
-  BottomSheetView,
-  type BottomSheetBackdropProps,
-} from '@gorhom/bottom-sheet';
 import React, {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useRef,
   useState,
 } from 'react';
 import {
@@ -21,17 +12,16 @@ import {
   Pressable,
   ScrollView,
   Text,
+  useWindowDimensions,
   View,
   type TextProps,
   type ViewProps,
 } from 'react-native';
-import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useCSSVariable } from 'uniwind';
 import { cn } from '../../utils/cn';
 
 /**
- * Composable Drawer following shadcn/ui Drawer architecture:
+ * Composable Bottom Sheet Drawer following shadcn/ui Drawer architecture:
  *   Drawer
  *   ├── DrawerTrigger
  *   └── DrawerContent
@@ -42,8 +32,9 @@ import { cn } from '../../utils/cn';
  *       └── DrawerFooter
  *           └── DrawerClose
  *
- * Backed by @gorhom/bottom-sheet (BottomSheetModal) on iOS/Android
- * and a Reanimated slide-up modal sheet on Web for universal reliability.
+ * Uses React Native Modal with explicit numeric heights from useWindowDimensions
+ * so sheets always render reliably across iOS, Android, Expo Go, and Web with
+ * zero animations.
  */
 
 interface DrawerContextValue {
@@ -64,6 +55,24 @@ function useDrawerContext() {
   return ctx;
 }
 
+function resolveSnapHeight(
+  snapPoint: string | number | undefined,
+  windowHeight: number
+): number {
+  if (typeof snapPoint === 'number') {
+    return snapPoint <= 1
+      ? Math.round(windowHeight * snapPoint)
+      : Math.round(snapPoint);
+  }
+  if (typeof snapPoint === 'string' && snapPoint.trim().endsWith('%')) {
+    const pct = parseFloat(snapPoint);
+    if (!Number.isNaN(pct)) {
+      return Math.round(windowHeight * (pct / 100));
+    }
+  }
+  return Math.round(windowHeight * 0.75);
+}
+
 export interface DrawerProps {
   open?: boolean;
   defaultOpen?: boolean;
@@ -78,7 +87,7 @@ export function Drawer({
   open: controlledOpen,
   defaultOpen = false,
   onOpenChange,
-  snapPoints = ['68%', '90%'],
+  snapPoints = ['72%'],
   showSwipeHandle = true,
   dismissible = true,
   children,
@@ -166,137 +175,68 @@ export function DrawerContent({
 }: DrawerContentProps) {
   const { open, setOpen, snapPoints, showSwipeHandle, dismissible } =
     useDrawerContext();
-  const sheetRef = useRef<BottomSheetModal>(null);
   const insets = useSafeAreaInsets();
-  const [surfaceElevated, borderColor, mutedColor] = useCSSVariable([
-    '--color-surface-elevated',
-    '--color-border',
-    '--color-muted',
-  ]);
+  const { height: windowHeight } = useWindowDimensions();
 
-  useEffect(() => {
-    if (Platform.OS === 'web') return;
-    if (open) {
-      sheetRef.current?.present();
-    } else {
-      sheetRef.current?.dismiss();
-    }
-  }, [open]);
+  if (!open) return null;
 
-  const renderBackdrop = useCallback(
-    (props: BottomSheetBackdropProps) => (
-      <BottomSheetBackdrop
-        {...props}
-        appearsOnIndex={0}
-        disappearsOnIndex={-1}
-        opacity={0.48}
-        pressBehavior={dismissible ? 'close' : 'none'}
-      />
-    ),
-    [dismissible]
+  const targetHeight = Math.min(
+    Math.round(windowHeight * 0.9),
+    Math.max(280, resolveSnapHeight(snapPoints[0], windowHeight))
   );
 
-  if (Platform.OS === 'web') {
-    if (!open) return null;
-    return (
-      <Modal
-        visible={open}
-        transparent
-        animationType="none"
-        onRequestClose={() => {
-          if (dismissible) setOpen(false);
-        }}
-      >
-        <View className="flex-1 justify-end">
-          <Animated.View
-            entering={FadeIn.duration(180)}
-            exiting={FadeOut.duration(150)}
-            className="absolute inset-0 bg-backdrop"
-          >
-            <Pressable
-              className="flex-1"
-              onPress={() => {
-                if (dismissible) setOpen(false);
-              }}
-            />
-          </Animated.View>
-
-          <KeyboardAvoidingView
-            behavior="padding"
-            className="w-full max-w-[460px] self-center"
-          >
-            <Animated.View
-              entering={SlideInDown.springify().damping(22).stiffness(240)}
-              exiting={SlideOutDown.duration(160)}
-              className={cn(
-                'max-h-[86vh] rounded-t-sheet bg-surface-elevated border-t border-x border-border overflow-hidden',
-                className
-              )}
-              style={{ paddingBottom: Math.max(insets.bottom, 16) }}
-            >
-              {showSwipeHandle ? <DrawerSwipeHandle /> : null}
-              {scrollable ? (
-                <ScrollView
-                  showsVerticalScrollIndicator={false}
-                  keyboardShouldPersistTaps="handled"
-                  contentContainerStyle={{ paddingBottom: 12 }}
-                >
-                  {children}
-                </ScrollView>
-              ) : (
-                children
-              )}
-            </Animated.View>
-          </KeyboardAvoidingView>
-        </View>
-      </Modal>
-    );
-  }
-
   return (
-    <BottomSheetModal
-      ref={sheetRef}
-      snapPoints={snapPoints}
-      enablePanDownToClose={dismissible}
-      enableDismissOnClose
-      onDismiss={() => setOpen(false)}
-      backdropComponent={renderBackdrop}
-      keyboardBehavior="interactive"
-      keyboardBlurBehavior="restore"
-      backgroundStyle={{
-        backgroundColor: String(surfaceElevated ?? ''),
-        borderTopLeftRadius: 30,
-        borderTopRightRadius: 30,
-        borderWidth: 1,
-        borderColor: String(borderColor ?? ''),
-      }}
-      handleIndicatorStyle={{
-        backgroundColor: showSwipeHandle
-          ? String(mutedColor ?? '')
-          : 'transparent',
-        width: 44,
-        height: 5,
+    <Modal
+      visible={open}
+      transparent
+      statusBarTranslucent
+      animationType="none"
+      onRequestClose={() => {
+        if (dismissible) setOpen(false);
       }}
     >
-      {scrollable ? (
-        <BottomSheetScrollView
-          contentContainerStyle={{
-            paddingBottom: Math.max(insets.bottom, 20),
+      <View className="flex-1 justify-end">
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Close bottom sheet"
+          className="absolute inset-0 bg-backdrop"
+          onPress={() => {
+            if (dismissible) setOpen(false);
           }}
-          keyboardShouldPersistTaps="handled"
-          className={cn('px-5', className)}
+        />
+
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          className="w-full max-w-[480px] self-center"
         >
-          {children}
-        </BottomSheetScrollView>
-      ) : (
-        <BottomSheetView
-          style={{ paddingBottom: Math.max(insets.bottom, 20) }}
-          className={cn('flex-1 px-5', className)}
-        >
-          {children}
-        </BottomSheetView>
-      )}
-    </BottomSheetModal>
+          <View
+            style={{
+              height: scrollable ? undefined : targetHeight,
+              maxHeight: Math.round(windowHeight * 0.88),
+              paddingBottom: Math.max(insets.bottom, 16),
+            }}
+            className={cn(
+              'w-full rounded-t-sheet bg-surface-elevated border-t border-x border-border overflow-hidden',
+              className
+            )}
+          >
+            {showSwipeHandle ? <DrawerSwipeHandle /> : null}
+
+            {scrollable ? (
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={{ paddingBottom: 12 }}
+              >
+                {children}
+              </ScrollView>
+            ) : (
+              <View className="flex-1">{children}</View>
+            )}
+          </View>
+        </KeyboardAvoidingView>
+      </View>
+    </Modal>
   );
 }
 

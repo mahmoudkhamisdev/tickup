@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { Award, Bell, CheckCheck, Flame, Sparkles } from 'lucide-react-native';
 import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useCSSVariable } from 'uniwind';
 import { GoldCoinIcon } from '../src/components/gamification/GoldCoinIcon';
 import { Header } from '../src/components/navigation/Header';
@@ -116,62 +115,58 @@ export default function NotificationsScreen() {
             </EmptyDescription>
           </Empty>
         ) : (
-          notifications.map((item, idx) => (
-            <Animated.View
+          notifications.map((item) => (
+            <Pressable
               key={item.id}
-              entering={FadeInDown.delay(idx * 55).springify()}
+              onPress={() => {
+                triggerLightHaptic(hapticsEnabled);
+                markNotificationRead(item.id);
+              }}
             >
-              <Pressable
-                onPress={() => {
-                  triggerLightHaptic(hapticsEnabled);
-                  markNotificationRead(item.id);
-                }}
+              <Card
+                size="sm"
+                className={cn(
+                  'p-3.5',
+                  !item.read && 'border-border-strong bg-surface-elevated'
+                )}
               >
-                <Card
-                  size="sm"
-                  className={cn(
-                    'p-3.5',
-                    !item.read && 'border-border-strong bg-surface-elevated'
-                  )}
-                >
-                  <View className="flex-row items-start gap-3">
-                    {renderIcon(item.type)}
+                <View className="flex-row items-start gap-3">
+                  {renderIcon(item.type)}
 
-                    <View className="flex-1 gap-1">
-                      <View className="flex-row items-center justify-between gap-2">
-                        <Text className="flex-1 font-display text-sm text-foreground">
-                          {item.title}
-                        </Text>
-                        <Text className="font-body-semibold text-2xs text-muted">
-                          {item.timeAgo}
-                        </Text>
-                      </View>
-
-                      <Text className="font-body text-xs text-foreground-secondary leading-relaxed">
-                        {item.message}
+                  <View className="flex-1 gap-1">
+                    <View className="flex-row items-center justify-between gap-2">
+                      <Text className="flex-1 font-display text-sm text-foreground">
+                        {item.title}
                       </Text>
+                      <Text className="font-body-semibold text-2xs text-muted">
+                        {item.timeAgo}
+                      </Text>
+                    </View>
 
-                      <View className="flex-row items-center justify-between pt-1">
-                        {item.xpAmount ? (
-                          <View className="flex-row items-center gap-1 rounded-pill bg-primary-highlight px-2.5 py-0.5">
-                            <GoldCoinIcon size={13} />
-                            <Text className="font-display text-2xs text-xp-text">
-                              +{item.xpAmount} coins
-                            </Text>
-                          </View>
-                        ) : (
-                          <View />
-                        )}
+                    <Text className="font-body text-xs text-foreground-secondary leading-relaxed">
+                      {item.message}
+                    </Text>
 
-                        {!item.read ? (
-                          <View className="h-2.5 w-2.5 rounded-pill bg-danger" />
-                        ) : null}
-                      </View>
+                    <View className="flex-row items-center justify-between pt-1">
+                      {item.xpAmount ? (
+                        <View className="flex-row items-center gap-1 rounded-pill bg-primary-highlight px-2.5 py-0.5">
+                          <GoldCoinIcon size={13} />
+                          <Text className="font-display text-2xs text-xp-text">
+                            +{item.xpAmount} coins
+                          </Text>
+                        </View>
+                      ) : (
+                        <View />
+                      )}
+
+                      {!item.read ? (
+                        <View className="h-2.5 w-2.5 rounded-pill bg-danger" />
+                      ) : null}
                     </View>
                   </View>
-                </Card>
-              </Pressable>
-            </Animated.View>
+                </View>
+              </Card>
+            </Pressable>
           ))
         )}
       </ScrollView>

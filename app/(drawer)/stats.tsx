@@ -3,26 +3,25 @@ import { useNavigation } from 'expo-router';
 import { Award, Flame, Lock, Target } from 'lucide-react-native';
 import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useCSSVariable } from 'uniwind';
-import { GoldCoinIcon } from '../../../src/components/gamification/GoldCoinIcon';
-import { ProgressRing } from '../../../src/components/gamification/ProgressRing';
-import { XPBar } from '../../../src/components/gamification/XPBar';
-import { Header } from '../../../src/components/navigation/Header';
-import { Badge } from '../../../src/components/ui/Badge';
+import { GoldCoinIcon } from '../../src/components/gamification/GoldCoinIcon';
+import { ProgressRing } from '../../src/components/gamification/ProgressRing';
+import { XPBar } from '../../src/components/gamification/XPBar';
+import { Header } from '../../src/components/navigation/Header';
+import { Badge } from '../../src/components/ui/Badge';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '../../../src/components/ui/Card';
-import { ProgressBar } from '../../../src/components/ui/ProgressBar';
-import { TaskArtworkIcon } from '../../../src/components/ui/TaskArtworkIcon';
-import { useTaskStore } from '../../../src/store/useTaskStore';
-import { useUserStore } from '../../../src/store/useUserStore';
-import { cn } from '../../../src/utils/cn';
-import { formatNumber } from '../../../src/utils/formatters';
+} from '../../src/components/ui/Card';
+import { ProgressBar } from '../../src/components/ui/ProgressBar';
+import { TaskArtworkIcon } from '../../src/components/ui/TaskArtworkIcon';
+import { useTaskStore } from '../../src/store/useTaskStore';
+import { useUserStore } from '../../src/store/useUserStore';
+import { cn } from '../../src/utils/cn';
+import { formatNumber } from '../../src/utils/formatters';
 
 export default function StatsAndQuestsScreen() {
   const navigation = useNavigation();
@@ -169,12 +168,8 @@ export default function StatsAndQuestsScreen() {
         </View>
 
         <View className="flex-row flex-wrap justify-between gap-y-3">
-          {badges.map((badge, idx) => (
-            <Animated.View
-              key={badge.id}
-              entering={FadeInDown.delay(idx * 55).springify()}
-              className="w-[48.5%]"
-            >
+          {badges.map((badge) => (
+            <View key={badge.id} className="w-[48.5%]">
               <Card
                 size="sm"
                 className={cn(
@@ -227,7 +222,7 @@ export default function StatsAndQuestsScreen() {
                   </View>
                 </View>
               </Card>
-            </Animated.View>
+            </View>
           ))}
         </View>
       </ScrollView>

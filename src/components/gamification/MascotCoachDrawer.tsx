@@ -175,7 +175,7 @@ export function MascotCoachDrawer() {
         <ScrollView
           ref={scrollViewRef}
           onContentSizeChange={() =>
-            scrollViewRef.current?.scrollToEnd({ animated: true })
+            scrollViewRef.current?.scrollToEnd({ animated: false })
           }
           className="flex-1 px-4 py-3"
           contentContainerStyle={{ gap: 12, paddingBottom: 12 }}

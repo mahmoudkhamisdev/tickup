@@ -19,7 +19,7 @@ export default function CelebrationScreen() {
     if (router.canGoBack()) {
       router.back();
     } else {
-      router.replace('/(drawer)/(tabs)');
+      router.replace('/(drawer)');
     }
   };
 

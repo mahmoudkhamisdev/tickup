@@ -1,15 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View } from 'react-native';
-import Animated, {
-  useAnimatedProps,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 import { cn } from '../../utils/cn';
-
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 export interface ProgressRingProps {
   /** Normalized 0..1 progress */
@@ -34,17 +27,9 @@ export function ProgressRing({
   const clamped = Math.max(0, Math.min(1, progress));
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference * (1 - clamped);
 
   const [strokeColor, trackColor] = useCSSVariable([colorVar, trackColorVar]);
-  const animatedProgress = useSharedValue(clamped);
-
-  useEffect(() => {
-    animatedProgress.value = withTiming(clamped, { duration: 480 });
-  }, [clamped, animatedProgress]);
-
-  const animatedProps = useAnimatedProps(() => ({
-    strokeDashoffset: circumference * (1 - animatedProgress.value),
-  }));
 
   return (
     <View
@@ -60,7 +45,7 @@ export function ProgressRing({
           strokeWidth={strokeWidth}
           fill="none"
         />
-        <AnimatedCircle
+        <Circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
@@ -68,7 +53,7 @@ export function ProgressRing({
           strokeWidth={strokeWidth}
           strokeLinecap="round"
           strokeDasharray={`${circumference} ${circumference}`}
-          animatedProps={animatedProps}
+          strokeDashoffset={dashOffset}
           rotation="-90"
           originX={size / 2}
           originY={size / 2}

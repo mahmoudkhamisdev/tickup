@@ -1,10 +1,5 @@
-import React, { useEffect } from 'react';
-import { Pressable } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
+import React from 'react';
+import { Pressable, View } from 'react-native';
 import { useUserStore } from '../../store/useUserStore';
 import { cn } from '../../utils/cn';
 import { triggerLightHaptic } from '../../utils/haptics';
@@ -23,18 +18,6 @@ export function Switch({
   className,
 }: SwitchProps) {
   const hapticsEnabled = useUserStore((s) => s.profile.hapticsEnabled);
-  const offset = useSharedValue(checked ? 20 : 0);
-
-  useEffect(() => {
-    offset.value = withSpring(checked ? 20 : 0, {
-      damping: 16,
-      stiffness: 260,
-    });
-  }, [checked, offset]);
-
-  const thumbStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: offset.value }],
-  }));
 
   return (
     <Pressable
@@ -48,16 +31,13 @@ export function Switch({
       className={cn(
         'h-7 w-12 justify-center rounded-pill p-1 border',
         checked
-          ? 'bg-secondary border-secondary'
-          : 'bg-surface-muted border-border',
+          ? 'bg-secondary border-secondary items-end'
+          : 'bg-surface-muted border-border items-start',
         disabled && 'opacity-50',
         className
       )}
     >
-      <Animated.View
-        style={thumbStyle}
-        className="h-5 w-5 rounded-pill bg-surface shadow-sm"
-      />
+      <View className="h-5 w-5 rounded-pill bg-surface shadow-sm" />
     </Pressable>
   );
 }

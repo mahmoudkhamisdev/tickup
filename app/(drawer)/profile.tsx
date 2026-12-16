@@ -12,31 +12,31 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
-import { GoldCoinIcon } from '../../../src/components/gamification/GoldCoinIcon';
-import { LevelBadge } from '../../../src/components/gamification/LevelBadge';
-import { Header } from '../../../src/components/navigation/Header';
-import { Avatar, AvatarImage } from '../../../src/components/ui/Avatar';
-import { Badge } from '../../../src/components/ui/Badge';
-import { Button } from '../../../src/components/ui/Button';
+import { GoldCoinIcon } from '../../src/components/gamification/GoldCoinIcon';
+import { LevelBadge } from '../../src/components/gamification/LevelBadge';
+import { Header } from '../../src/components/navigation/Header';
+import { Avatar, AvatarImage } from '../../src/components/ui/Avatar';
+import { Badge } from '../../src/components/ui/Badge';
+import { Button } from '../../src/components/ui/Button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '../../../src/components/ui/Card';
-import { ControlledInput } from '../../../src/components/ui/ControlledInput';
-import { Separator } from '../../../src/components/ui/Separator';
+} from '../../src/components/ui/Card';
+import { ControlledInput } from '../../src/components/ui/ControlledInput';
+import { Separator } from '../../src/components/ui/Separator';
 import {
   profileSchema,
   type ProfileFormValues,
-} from '../../../src/schemas/profileSchema';
-import { useUserStore } from '../../../src/store/useUserStore';
-import { formatNumber } from '../../../src/utils/formatters';
-import { triggerLightHaptic, triggerSuccessHaptic } from '../../../src/utils/haptics';
-import { calculateLevelProgress } from '../../../src/utils/xpCalculator';
+} from '../../src/schemas/profileSchema';
+import { useUserStore } from '../../src/store/useUserStore';
+import { formatNumber } from '../../src/utils/formatters';
+import { triggerLightHaptic, triggerSuccessHaptic } from '../../src/utils/haptics';
+import { calculateLevelProgress } from '../../src/utils/xpCalculator';
 
-const MASCOT_AVATAR = require('../../../assets/images/mascot-avatar.jpg');
+const MASCOT_AVATAR = require('../../assets/images/mascot-avatar.jpg');
 
 export default function ProfileScreen() {
   const navigation = useNavigation();

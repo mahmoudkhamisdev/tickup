@@ -1,10 +1,5 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
 import { cn } from '../../utils/cn';
 
 export interface ProgressBarProps {
@@ -22,19 +17,7 @@ export function ProgressBar({
   heightClassName = 'h-3',
 }: ProgressBarProps) {
   const clamped = Math.max(0, Math.min(1, progress));
-  const animatedProgress = useSharedValue(clamped);
-
-  useEffect(() => {
-    animatedProgress.value = withSpring(clamped, {
-      damping: 18,
-      stiffness: 130,
-      mass: 0.8,
-    });
-  }, [clamped, animatedProgress]);
-
-  const fillStyle = useAnimatedStyle(() => ({
-    width: `${Math.round(animatedProgress.value * 1000) / 10}%`,
-  }));
+  const widthPct = `${Math.round(clamped * 1000) / 10}%` as `${number}%`;
 
   return (
     <View
@@ -50,8 +33,8 @@ export function ProgressBar({
         className
       )}
     >
-      <Animated.View
-        style={fillStyle}
+      <View
+        style={{ width: widthPct }}
         className={cn('h-full rounded-pill bg-xp-fill', fillClassName)}
       />
     </View>

@@ -9,7 +9,6 @@ import {
   Nunito_900Black,
   useFonts,
 } from '@expo-google-fonts/nunito';
-import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
@@ -19,7 +18,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Uniwind, useCSSVariable, useUniwind } from 'uniwind';
 import { MascotCoachDrawer } from '../src/components/gamification/MascotCoachDrawer';
 import { ThemeTokenRegistry } from '../src/components/ui/ThemeTokenRegistry';
-
 import { useUserStore } from '../src/store/useUserStore';
 
 export default function RootLayout() {
@@ -51,35 +49,33 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <BottomSheetModalProvider>
-          <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
-          <ThemeTokenRegistry />
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              animation: 'slide_from_right',
+        <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+        <ThemeTokenRegistry />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            animation: 'none',
+          }}
+        >
+          <Stack.Screen name="(drawer)" />
+          <Stack.Screen
+            name="create-task"
+            options={{
+              presentation: 'card',
+              animation: 'none',
             }}
-          >
-            <Stack.Screen name="(drawer)" />
-            <Stack.Screen
-              name="create-task"
-              options={{
-                presentation: 'card',
-                animation: 'slide_from_bottom',
-              }}
-            />
-            <Stack.Screen
-              name="celebration"
-              options={{
-                presentation: 'fullScreenModal',
-                animation: 'fade',
-              }}
-            />
-            <Stack.Screen name="notifications" />
-            <Stack.Screen name="settings" />
-          </Stack>
-          <MascotCoachDrawer />
-        </BottomSheetModalProvider>
+          />
+          <Stack.Screen
+            name="celebration"
+            options={{
+              presentation: 'fullScreenModal',
+              animation: 'none',
+            }}
+          />
+          <Stack.Screen name="notifications" />
+          <Stack.Screen name="settings" />
+        </Stack>
+        <MascotCoachDrawer />
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

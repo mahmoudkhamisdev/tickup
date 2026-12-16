@@ -5,17 +5,10 @@ import {
   Text,
   type PressableProps,
 } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
 import { useCSSVariable } from 'uniwind';
 import { useUserStore } from '../../store/useUserStore';
 import { cn } from '../../utils/cn';
 import { triggerLightHaptic } from '../../utils/haptics';
-
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export type ButtonVariant =
   | 'default'
@@ -39,17 +32,12 @@ export interface ButtonProps extends Omit<PressableProps, 'children'> {
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  default:
-    'bg-primary border-b-[4px] border-primary-bevel shadow-sm',
-  secondary:
-    'bg-secondary-soft border border-secondary/30',
-  surface:
-    'bg-surface border-b-[3px] border-border shadow-sm',
-  outline:
-    'bg-surface border border-border',
+  default: 'bg-primary border-b-[4px] border-primary-bevel shadow-sm',
+  secondary: 'bg-secondary-soft border border-secondary/30',
+  surface: 'bg-surface border-b-[3px] border-border shadow-sm',
+  outline: 'bg-surface border border-border',
   ghost: 'bg-transparent',
-  destructive:
-    'bg-danger border-b-[4px] border-danger/70',
+  destructive: 'bg-danger border-b-[4px] border-danger/70',
   link: 'bg-transparent',
 };
 
@@ -101,13 +89,9 @@ export function Button({
   textClassName,
   haptic = true,
   onPress,
-  onPressIn,
-  onPressOut,
   ...props
 }: ButtonProps) {
   const hapticsEnabled = useUserStore((s) => s.profile.hapticsEnabled);
-  const scale = useSharedValue(1);
-  const translateY = useSharedValue(0);
   const [primaryFg, onDark] = useCSSVariable([
     '--color-primary-foreground',
     '--color-on-dark',
@@ -115,38 +99,21 @@ export function Button({
 
   const isDisabled = disabled || loading;
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }, { translateY: translateY.value }],
-  }));
-
   const isTextChild =
     typeof children === 'string' || typeof children === 'number';
 
   return (
-    <AnimatedPressable
+    <Pressable
       {...props}
       disabled={isDisabled}
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled, busy: loading }}
-      onPressIn={(e) => {
-        if (!isDisabled) {
-          scale.value = withSpring(0.965, { damping: 18, stiffness: 320 });
-          translateY.value = withSpring(1.5, { damping: 18, stiffness: 320 });
-        }
-        onPressIn?.(e);
-      }}
-      onPressOut={(e) => {
-        scale.value = withSpring(1, { damping: 14, stiffness: 280 });
-        translateY.value = withSpring(0, { damping: 14, stiffness: 280 });
-        onPressOut?.(e);
-      }}
       onPress={(e) => {
         if (haptic && !isDisabled) {
           triggerLightHaptic(hapticsEnabled);
         }
         onPress?.(e);
       }}
-      style={animatedStyle}
       className={cn(
         'flex-row items-center justify-center gap-2',
         SIZE_CLASSES[size],
@@ -177,6 +144,6 @@ export function Button({
       ) : (
         children
       )}
-    </AnimatedPressable>
+    </Pressable>
   );
 }

@@ -10,32 +10,32 @@ import {
 import React, { useEffect, useMemo, useState } from 'react';
 import { Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
-import { GoldCoinIcon } from '../../../src/components/gamification/GoldCoinIcon';
-import { ProgressRing } from '../../../src/components/gamification/ProgressRing';
-import { StreakCounter } from '../../../src/components/gamification/StreakCounter';
-import { Header } from '../../../src/components/navigation/Header';
-import { Badge } from '../../../src/components/ui/Badge';
-import { Button } from '../../../src/components/ui/Button';
+import { GoldCoinIcon } from '../../src/components/gamification/GoldCoinIcon';
+import { ProgressRing } from '../../src/components/gamification/ProgressRing';
+import { StreakCounter } from '../../src/components/gamification/StreakCounter';
+import { Header } from '../../src/components/navigation/Header';
+import { Badge } from '../../src/components/ui/Badge';
+import { Button } from '../../src/components/ui/Button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '../../../src/components/ui/Card';
-import { TaskArtworkIcon } from '../../../src/components/ui/TaskArtworkIcon';
-import { useTaskStore } from '../../../src/store/useTaskStore';
-import { useUserStore } from '../../../src/store/useUserStore';
-import { cn } from '../../../src/utils/cn';
-import { formatTimer } from '../../../src/utils/formatters';
+} from '../../src/components/ui/Card';
+import { TaskArtworkIcon } from '../../src/components/ui/TaskArtworkIcon';
+import { useTaskStore } from '../../src/store/useTaskStore';
+import { useUserStore } from '../../src/store/useUserStore';
+import { cn } from '../../src/utils/cn';
+import { formatTimer } from '../../src/utils/formatters';
 import {
   triggerLightHaptic,
   triggerMediumHaptic,
   triggerSuccessHaptic,
-} from '../../../src/utils/haptics';
-import { calculateFocusReward } from '../../../src/utils/xpCalculator';
+} from '../../src/utils/haptics';
+import { calculateFocusReward } from '../../src/utils/xpCalculator';
 
-const MASCOT_AVATAR = require('../../../assets/images/mascot-avatar.jpg');
+const MASCOT_AVATAR = require('../../assets/images/mascot-avatar.jpg');
 const PRESET_MINUTES = [15, 25, 45] as const;
 
 export default function FocusScreen() {

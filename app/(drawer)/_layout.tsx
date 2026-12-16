@@ -19,7 +19,10 @@ export default function DrawerLayout() {
         swipeEdgeWidth: 32,
       }}
     >
-      <Drawer.Screen name="(tabs)" options={{ title: 'TickUp' }} />
+      <Drawer.Screen name="index" options={{ title: 'TickUp' }} />
+      <Drawer.Screen name="focus" options={{ title: 'Focus Mode' }} />
+      <Drawer.Screen name="stats" options={{ title: 'Quests & Stats' }} />
+      <Drawer.Screen name="profile" options={{ title: 'Profile' }} />
     </Drawer>
   );
 }

@@ -1,12 +1,12 @@
 import { LinearGradient } from 'expo-linear-gradient';
+import { useVideoPlayer, VideoView } from 'expo-video';
 import React from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useCSSVariable, useUniwind } from 'uniwind';
 import { useUserStore } from '../../store/useUserStore';
 import { triggerLightHaptic } from '../../utils/haptics';
 
-const GARDEN_LIGHT = require('../../../assets/images/mascot-garden-light.jpg');
-const GARDEN_DARK = require('../../../assets/images/mascot-garden-dark.jpg');
+const GARDEN_VIDEO = require('../../../assets/videos/mascot-garden.mp4');
 
 export interface MascotHabitatProps {
   height?: number;
@@ -21,6 +21,12 @@ export function MascotHabitat({
   const hapticsEnabled = useUserStore((s) => s.profile.hapticsEnabled);
   const homeStart = useCSSVariable('--color-home-gradient-start');
 
+  const player = useVideoPlayer(GARDEN_VIDEO, (instance) => {
+    instance.loop = true;
+    instance.muted = true;
+    instance.play();
+  });
+
   const handlePressMascot = () => {
     triggerLightHaptic(hapticsEnabled);
     onOpenCoach();
@@ -34,23 +40,26 @@ export function MascotHabitat({
         accessibilityLabel="Chat with Mochi AI Coach"
         className="flex-1"
       >
-        <View className="h-full w-full">
-          <Image
-            source={theme === 'dark' ? GARDEN_DARK : GARDEN_LIGHT}
-            resizeMode="cover"
-            className="h-full w-full"
+        <View pointerEvents="none" className="h-full w-full">
+          <VideoView
+            player={player}
+            style={{ width: '100%', height: '100%' }}
+            contentFit="cover"
+            nativeControls={false}
+            allowsPictureInPicture={false}
           />
         </View>
 
-        {/* Dribbble-matched floating soft light-blue speech bubble ("•••") */}
-        <View className="absolute right-[19%] top-[36%] items-center">
-          <View className="flex-row items-center gap-1 rounded-pill bg-speech-bubble px-3.5 py-2 shadow-sm border border-on-dark/50">
-            <View className="h-1.5 w-1.5 rounded-pill bg-on-dark" />
-            <View className="h-1.5 w-1.5 rounded-pill bg-on-dark opacity-90" />
-            <View className="h-1.5 w-1.5 rounded-pill bg-on-dark opacity-80" />
-          </View>
-          <View className="self-start ml-2 -mt-1 h-2.5 w-2.5 rotate-45 rounded-xs bg-speech-bubble" />
-          <View className="mt-1 rounded-pill bg-surface/85 px-2 py-0.5 border border-border/50">
+        {theme === 'dark' ? (
+          <View
+            pointerEvents="none"
+            className="absolute inset-0 bg-backdrop/45"
+          />
+        ) : null}
+
+        {/* Subtle interactive pill beneath the video's built-in speech bubble */}
+        <View className="absolute right-[14%] top-[44%]">
+          <View className="rounded-pill bg-surface/90 px-2.5 py-0.5 border border-border/60 shadow-sm">
             <Text className="font-heading text-2xs text-foreground">
               Ask Mochi
             </Text>

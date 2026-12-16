@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import React, { useEffect } from 'react';
-import { Platform, Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 import { useCSSVariable, useUniwind } from 'uniwind';
 import { useUserStore } from '../../store/useUserStore';
 import { triggerLightHaptic } from '../../utils/haptics';
@@ -91,15 +91,6 @@ export function MascotHabitat({
             className="absolute inset-0 bg-backdrop/45"
           />
         ) : null}
-
-        {/* Subtle interactive pill positioned cleanly beneath the video's speech bubble */}
-        <View className="absolute right-[13%] top-[53%]">
-          <View className="rounded-pill bg-surface/90 px-2.5 py-0.5 border border-border/60 shadow-sm">
-            <Text className="font-heading text-2xs text-foreground">
-              Ask Mochi
-            </Text>
-          </View>
-        </View>
 
         {/* Smooth seamless fade into Home lime gradient below */}
         <LinearGradient

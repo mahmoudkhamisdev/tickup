@@ -1,15 +1,11 @@
 import { router, usePathname } from 'expo-router';
 import {
-  Bell,
   Home,
   Moon,
+  PartyPopper,
   PlusCircle,
-  Settings,
   Sparkles,
   Sun,
-  Timer,
-  Trophy,
-  UserRound,
 } from 'lucide-react-native';
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
@@ -51,9 +47,6 @@ export function CustomSidebarDrawer({
   const { theme } = useUniwind();
 
   const profile = useUserStore((s) => s.profile);
-  const unreadCount = useUserStore(
-    (s) => s.notifications.filter((n) => !n.read).length
-  );
   const setThemePreference = useUserStore((s) => s.setThemePreference);
   const setCoachDrawerOpen = useUserStore((s) => s.setCoachDrawerOpen);
   const pendingTodayCount = useTaskStore(
@@ -72,53 +65,25 @@ export function CustomSidebarDrawer({
     router.push(href as never);
   };
 
-  const primaryItems = [
+  const navItems = [
     {
-      label: 'Today’s Garden',
+      label: 'Home',
       href: '/(drawer)',
       active: pathname === '/' || pathname === '/index',
       Icon: Home,
       badge: pendingTodayCount > 0 ? String(pendingTodayCount) : undefined,
     },
     {
-      label: 'Create Task',
+      label: 'Create task',
       href: '/create-task',
       active: pathname === '/create-task',
       Icon: PlusCircle,
     },
     {
-      label: 'Focus Mode',
-      href: '/(drawer)/focus',
-      active: pathname === '/focus',
-      Icon: Timer,
-    },
-    {
-      label: 'Quests & Badges',
-      href: '/(drawer)/stats',
-      active: pathname === '/stats',
-      Icon: Trophy,
-    },
-  ];
-
-  const secondaryItems = [
-    {
-      label: 'Notifications',
-      href: '/notifications',
-      active: pathname === '/notifications',
-      Icon: Bell,
-      badge: unreadCount > 0 ? String(unreadCount) : undefined,
-    },
-    {
-      label: 'Profile & Companion',
-      href: '/(drawer)/profile',
-      active: pathname === '/profile',
-      Icon: UserRound,
-    },
-    {
-      label: 'Settings & Goals',
-      href: '/settings',
-      active: pathname === '/settings',
-      Icon: Settings,
+      label: 'Celebration',
+      href: '/celebration',
+      active: pathname === '/celebration',
+      Icon: PartyPopper,
     },
   ];
 
@@ -130,7 +95,6 @@ export function CustomSidebarDrawer({
       }}
       className="flex-1 bg-drawer-bg"
     >
-      {/* shadcn SidebarHeader */}
       <SidebarHeader className="gap-3.5">
         <View className="flex-row items-center gap-3">
           <Avatar size="md" shape="rounded">
@@ -150,13 +114,12 @@ export function CustomSidebarDrawer({
         <XPBar compact />
       </SidebarHeader>
 
-      {/* shadcn SidebarContent + SidebarGroups */}
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+          <SidebarGroupLabel>Screens</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {primaryItems.map((item) => {
+              {navItems.map((item) => {
                 const IconComp = item.Icon;
                 return (
                   <SidebarMenuItem key={item.label}>
@@ -220,47 +183,11 @@ export function CustomSidebarDrawer({
                   <SidebarMenuBadge>AI</SidebarMenuBadge>
                 </SidebarMenuButton>
               </SidebarMenuItem>
-
-              {secondaryItems.map((item) => {
-                const IconComp = item.Icon;
-                return (
-                  <SidebarMenuItem key={item.label}>
-                    <SidebarMenuButton
-                      isActive={item.active}
-                      onPress={() => navigateAndClose(item.href)}
-                    >
-                      <View className="flex-row items-center gap-3">
-                        <IconComp
-                          size={19}
-                          color={String(item.active ? primaryFg : fgColor)}
-                          strokeWidth={2.2}
-                        />
-                        <Text
-                          className={cn(
-                            'text-sm',
-                            item.active
-                              ? 'font-display text-primary-foreground'
-                              : 'font-heading text-foreground'
-                          )}
-                        >
-                          {item.label}
-                        </Text>
-                      </View>
-                      {item.badge ? (
-                        <SidebarMenuBadge active={item.active}>
-                          {item.badge}
-                        </SidebarMenuBadge>
-                      ) : null}
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
 
-      {/* shadcn SidebarFooter — Instant Uniwind Light/Dark Theme Switch */}
       <SidebarFooter>
         <View className="flex-row items-center justify-between rounded-lg bg-surface p-1.5 border border-border">
           <Pressable

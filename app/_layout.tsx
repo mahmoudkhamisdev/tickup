@@ -72,8 +72,6 @@ export default function RootLayout() {
               animation: 'none',
             }}
           />
-          <Stack.Screen name="notifications" />
-          <Stack.Screen name="settings" />
         </Stack>
         <MascotCoachDrawer />
       </SafeAreaProvider>

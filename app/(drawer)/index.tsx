@@ -1,17 +1,15 @@
 import { DrawerActions } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useNavigation } from 'expo-router';
-import { Plus } from 'lucide-react-native';
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useCSSVariable } from 'uniwind';
 import { MascotHabitat } from '../../src/components/gamification/MascotHabitat';
 import { StreakCounter } from '../../src/components/gamification/StreakCounter';
 import { Header } from '../../src/components/navigation/Header';
 import { AddTaskSheet } from '../../src/components/tasks/AddTaskSheet';
-import { CategoryFilter } from '../../src/components/tasks/CategoryFilter';
-import { TaskList } from '../../src/components/tasks/TaskList';
+import { TaskCard } from '../../src/components/tasks/TaskCard';
 import { Avatar, AvatarImage } from '../../src/components/ui/Avatar';
 import { Button } from '../../src/components/ui/Button';
 import { Card } from '../../src/components/ui/Card';
@@ -19,7 +17,6 @@ import { ProgressBar } from '../../src/components/ui/ProgressBar';
 import { useTaskStore } from '../../src/store/useTaskStore';
 import { useUserStore } from '../../src/store/useUserStore';
 import type { Task } from '../../src/types';
-import { triggerLightHaptic } from '../../src/utils/haptics';
 
 const MASCOT_AVATAR = require('../../assets/images/mascot-avatar.jpg');
 
@@ -29,20 +26,17 @@ export default function HomeDashboardScreen() {
   const tasks = useTaskStore((s) => s.tasks);
   const weekStreak = useTaskStore((s) => s.weekStreak);
   const selectedDayKey = useTaskStore((s) => s.selectedDayKey);
-  const filterPriority = useTaskStore((s) => s.filterPriority);
   const toggleTaskCompletion = useTaskStore((s) => s.toggleTaskCompletion);
 
-  const hapticsEnabled = useUserStore((s) => s.profile.hapticsEnabled);
   const setCoachDrawerOpen = useUserStore((s) => s.setCoachDrawerOpen);
 
   const [sheetOpen, setSheetOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
 
-  const [gradStart, gradMid, gradEnd, primaryFg] = useCSSVariable([
+  const [gradStart, gradMid, gradEnd] = useCSSVariable([
     '--color-home-gradient-start',
     '--color-home-gradient-mid',
     '--color-home-gradient-end',
-    '--color-primary-foreground',
   ]);
 
   const dayTasks = useMemo(
@@ -50,10 +44,10 @@ export default function HomeDashboardScreen() {
     [tasks, selectedDayKey]
   );
 
-  const filteredTasks = useMemo(() => {
-    if (filterPriority === 'all') return dayTasks;
-    return dayTasks.filter((t) => t.priority === filterPriority);
-  }, [dayTasks, filterPriority]);
+  const activeTasks = useMemo(
+    () => dayTasks.filter((t) => !t.completed),
+    [dayTasks]
+  );
 
   const completedCount = useMemo(
     () => dayTasks.filter((t) => t.completed).length,
@@ -81,11 +75,6 @@ export default function HomeDashboardScreen() {
     setSheetOpen(true);
   };
 
-  const handleQuickAdd = () => {
-    triggerLightHaptic(hapticsEnabled);
-    router.push('/create-task');
-  };
-
   return (
     <View className="flex-1 bg-background">
       <LinearGradient
@@ -97,40 +86,41 @@ export default function HomeDashboardScreen() {
         locations={[0, 0.55, 1]}
         style={{ flex: 1 }}
       >
-        {/* Top Overlay Navigation Buttons matching Dribbble Screen 1 */}
+        {/* Top Overlay Navigation Buttons matching reference image 1:1 */}
         <Header
           variant="home-overlay"
           onMenuPress={() => navigation.dispatch(DrawerActions.openDrawer())}
-          onNotificationsPress={() => router.push('/notifications')}
-          onProfilePress={() => router.push('/(drawer)/profile')}
+          onNotificationsPress={() => setCoachDrawerOpen(true)}
+          onProfilePress={() => router.push('/create-task')}
         />
 
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{
-            paddingBottom: Math.max(insets.bottom + 24, 32),
+            flexGrow: 1,
+            paddingBottom: Math.max(insets.bottom + 18, 22),
           }}
         >
-          {/* Top 3D Mascot Cottage Garden Habitat */}
+          {/* Top Looping 3D Mascot Garden Video Hero */}
           <MascotHabitat
-            height={284}
+            height={252}
             onOpenCoach={() => setCoachDrawerOpen(true)}
           />
 
           {/* Main Dashboard Body Overlapping the Garden Seam */}
-          <View className="px-[18px] -mt-11 gap-3.5">
-            {/* Overlapping White Progress Summary Card ("6 of 8 task Finished | 80%") */}
-            <Card size="sm" className="rounded-xl px-3.5 py-3">
+          <View className="flex-1 px-4 -mt-9 gap-3">
+            {/* Overlapping White Progress Summary Card ("5 of 8 task Finished | 63%") */}
+            <Card size="sm" className="rounded-xl px-3 py-2.5">
               <View className="flex-row items-center gap-3">
-                <Avatar size="md" shape="rounded">
+                <Avatar size="md" shape="rounded" className="h-11 w-11">
                   <AvatarImage source={MASCOT_AVATAR} />
                 </Avatar>
 
-                <View className="flex-1 gap-2">
+                <View className="flex-1 gap-1.5">
                   <Text className="font-body-semibold text-sm text-foreground">
                     {completedCount} of{' '}
                     <Text className="font-black-display text-foreground">
-                      {totalCount} {totalCount === 1 ? 'task' : 'tasks'}
+                      {totalCount} task
                     </Text>{' '}
                     Finished
                   </Text>
@@ -146,48 +136,31 @@ export default function HomeDashboardScreen() {
               </View>
             </Card>
 
-            {/* Bold White Date Header ("Today, May 11") + Quick Add Pill */}
-            <View className="flex-row items-center justify-between pt-0.5">
-              <Text className="font-black-display text-xl text-on-hero tracking-tight">
-                {selectedDayMeta?.fullDateLabel ?? 'Today, May 11'}
-              </Text>
-
-              <Pressable
-                onPress={handleQuickAdd}
-                accessibilityRole="button"
-                accessibilityLabel="Create new task"
-                className="flex-row items-center gap-1 rounded-pill bg-primary-bright px-3 py-1.5 border-b-[2px] border-primary-bevel"
-              >
-                <Plus
-                  size={14}
-                  color={String(primaryFg ?? '')}
-                  strokeWidth={3}
-                />
-                <Text className="font-display text-xs text-primary-foreground">
-                  New
-                </Text>
-              </Pressable>
-            </View>
+            {/* Bold White Date Header ("Today, May 11") — clean, no extra pills */}
+            <Text className="font-black-display text-xl text-on-hero tracking-tight px-0.5 pt-0.5">
+              {selectedDayMeta?.fullDateLabel ?? 'Today, May 11'}
+            </Text>
 
             {/* Weekly Streak Strip */}
             <StreakCounter variant="weekly" />
 
-            {/* Priority Filter Pills */}
-            <CategoryFilter />
+            {/* Task Cards Stack — matches the exact 3 white cards in reference image */}
+            <View className="gap-2.5">
+              {activeTasks.map((task) => (
+                <TaskCard
+                  key={task.id}
+                  task={task}
+                  onToggle={handleToggleTask}
+                  onPress={handleEditTask}
+                />
+              ))}
+            </View>
 
-            {/* Task Cards Stack */}
-            <TaskList
-              tasks={filteredTasks}
-              onToggleTask={handleToggleTask}
-              onEditTask={handleEditTask}
-              onAddTask={handleQuickAdd}
-            />
-
-            {/* Dribbble Signature Golden-Yellow Tactile "Start Focused" Primary CTA */}
-            <View className="pt-1">
+            {/* Bottom Golden-Yellow Tactile "Start Focused" Primary CTA */}
+            <View className="mt-auto pt-2">
               <Button
                 size="lg"
-                onPress={() => router.push('/(drawer)/focus')}
+                onPress={() => router.push('/create-task')}
                 className="w-full"
               >
                 Start Focused
@@ -196,7 +169,7 @@ export default function HomeDashboardScreen() {
           </View>
         </ScrollView>
 
-        {/* Edit / Quick Add Bottom Sheet */}
+        {/* Edit Task Bottom Sheet */}
         <AddTaskSheet
           open={sheetOpen}
           onOpenChange={(next) => {

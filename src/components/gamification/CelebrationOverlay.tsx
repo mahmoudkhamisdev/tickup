@@ -7,7 +7,6 @@ import { useCSSVariable } from 'uniwind';
 import { useUserStore } from '../../store/useUserStore';
 import type { CelebrationPayload } from '../../types';
 import { triggerSuccessHaptic } from '../../utils/haptics';
-import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { GoldCoinIcon } from './GoldCoinIcon';
 
@@ -27,20 +26,18 @@ interface ConfettiPiece {
 }
 
 const CONFETTI_PIECES: ConfettiPiece[] = [
-  { id: 1, dx: -128, dy: -150, rotate: -38, w: 12, h: 6, colorIndex: 0 },
-  { id: 2, dx: -94, dy: -188, rotate: 24, w: 9, h: 9, colorIndex: 1 },
-  { id: 3, dx: -24, dy: -206, rotate: -14, w: 10, h: 10, colorIndex: 2, isCircle: true },
-  { id: 4, dx: 46, dy: -195, rotate: 42, w: 12, h: 6, colorIndex: 3 },
-  { id: 5, dx: 112, dy: -165, rotate: -52, w: 10, h: 10, colorIndex: 4 },
-  { id: 6, dx: 142, dy: -96, rotate: 30, w: 13, h: 6, colorIndex: 0 },
-  { id: 7, dx: -145, dy: -66, rotate: 58, w: 11, h: 6, colorIndex: 2 },
-  { id: 8, dx: -130, dy: 28, rotate: -35, w: 12, h: 7, colorIndex: 3 },
-  { id: 9, dx: 128, dy: 34, rotate: 64, w: 11, h: 7, colorIndex: 1 },
-  { id: 10, dx: -82, dy: 82, rotate: 20, w: 8, h: 8, colorIndex: 4, isCircle: true },
-  { id: 11, dx: 88, dy: 76, rotate: -48, w: 10, h: 6, colorIndex: 0 },
-  { id: 12, dx: 14, dy: -158, rotate: 16, w: 8, h: 8, colorIndex: 1, isCircle: true },
-  { id: 13, dx: -60, dy: -135, rotate: -22, w: 11, h: 5, colorIndex: 4 },
-  { id: 14, dx: 74, dy: -124, rotate: 48, w: 9, h: 9, colorIndex: 2 },
+  { id: 1, dx: -124, dy: -146, rotate: -38, w: 12, h: 6, colorIndex: 0 },
+  { id: 2, dx: -90, dy: -178, rotate: 24, w: 9, h: 9, colorIndex: 1 },
+  { id: 3, dx: -22, dy: -196, rotate: -14, w: 9, h: 9, colorIndex: 2, isCircle: true },
+  { id: 4, dx: 44, dy: -186, rotate: 42, w: 12, h: 6, colorIndex: 3 },
+  { id: 5, dx: 108, dy: -158, rotate: -52, w: 10, h: 10, colorIndex: 4 },
+  { id: 6, dx: 138, dy: -88, rotate: 30, w: 12, h: 6, colorIndex: 0 },
+  { id: 7, dx: -138, dy: -62, rotate: 58, w: 11, h: 6, colorIndex: 2 },
+  { id: 8, dx: -124, dy: 28, rotate: -35, w: 11, h: 6, colorIndex: 3 },
+  { id: 9, dx: 124, dy: 34, rotate: 64, w: 10, h: 6, colorIndex: 1 },
+  { id: 10, dx: -78, dy: 82, rotate: 20, w: 8, h: 8, colorIndex: 4, isCircle: true },
+  { id: 11, dx: 84, dy: 74, rotate: -48, w: 10, h: 6, colorIndex: 0 },
+  { id: 12, dx: 14, dy: -152, rotate: 16, w: 8, h: 8, colorIndex: 1, isCircle: true },
 ];
 
 function RadialSunburst() {
@@ -107,10 +104,10 @@ export function CelebrationOverlay({
     <View className="flex-1 bg-celebration-bg overflow-hidden">
       <RadialSunburst />
 
-      {/* Top Back Button — Dribbble golden-yellow rounded-square bevel */}
+      {/* Top-Left Golden Back Button Only — matches reference image 1:1 */}
       <View
         style={{ paddingTop: Math.max(insets.top + 12, 24) }}
-        className="px-5 z-10 flex-row items-center justify-between"
+        className="px-5 z-10 flex-row items-center"
       >
         <Pressable
           onPress={onDone}
@@ -124,17 +121,55 @@ export function CelebrationOverlay({
             strokeWidth={2.8}
           />
         </Pressable>
-
-        {payload.leveledUp && payload.newLevel ? (
-          <Badge variant="default" className="px-3.5 py-1.5 border border-primary-bevel/40">
-            Level {payload.newLevel} Reached!
-          </Badge>
-        ) : null}
       </View>
 
-      {/* Center Stage: Static 3D Puppy Mascot + Static Confetti + Reward */}
+      {/* Center Stage: Jumping 3D Puppy Mascot + Curling Ribbons & Confetti + Reward */}
       <View className="flex-1 items-center justify-center px-6">
-        <View className="items-center justify-center mb-4">
+        <View className="items-center justify-center mb-3">
+          {/* Curling SVG Ribbons matching the left phone in reference image */}
+          <Svg
+            width={320}
+            height={320}
+            viewBox="0 0 320 320"
+            style={{ position: 'absolute' }}
+          >
+            <Path
+              d="M58 64 C44 82, 72 94, 54 114"
+              stroke={confettiPalette[2]}
+              strokeWidth={4}
+              strokeLinecap="round"
+              fill="none"
+            />
+            <Path
+              d="M44 218 C62 204, 48 184, 68 172"
+              stroke={confettiPalette[1]}
+              strokeWidth={4}
+              strokeLinecap="round"
+              fill="none"
+            />
+            <Path
+              d="M262 72 C248 90, 276 106, 258 126"
+              stroke={confettiPalette[0]}
+              strokeWidth={4}
+              strokeLinecap="round"
+              fill="none"
+            />
+            <Path
+              d="M242 246 C258 232, 246 210, 272 204"
+              stroke={confettiPalette[0]}
+              strokeWidth={4}
+              strokeLinecap="round"
+              fill="none"
+            />
+            <Path
+              d="M276 154 C290 168, 266 184, 286 196"
+              stroke={confettiPalette[2]}
+              strokeWidth={3.5}
+              strokeLinecap="round"
+              fill="none"
+            />
+          </Svg>
+
           {CONFETTI_PIECES.map((piece) => (
             <View
               key={piece.id}
@@ -156,33 +191,25 @@ export function CelebrationOverlay({
           <Image
             source={MASCOT_CELEBRATE}
             resizeMode="contain"
-            className="h-[250px] w-[230px]"
+            className="h-[264px] w-[240px]"
           />
         </View>
 
         {/* Gold Coin + Bold Olive-Gold "+210" */}
-        <View className="flex-row items-center justify-center gap-2.5 mt-2 mb-3">
-          <GoldCoinIcon size={36} />
+        <View className="flex-row items-center justify-center gap-2.5 mt-3 mb-4">
+          <GoldCoinIcon size={38} />
           <Text className="font-black-display text-3xl text-xp-text tracking-tight">
             +{payload.xpEarned}
           </Text>
         </View>
 
-        {/* Exact Dribbble Headline Copy */}
-        <View className="items-center px-4">
-          <Text className="font-display text-xl text-foreground text-center leading-snug">
-            Great job! You crushed{'\n'}today’s task 🎉
-          </Text>
-          <Text
-            numberOfLines={2}
-            className="font-body-semibold text-sm text-foreground-secondary text-center mt-2.5 max-w-[280px]"
-          >
-            {payload.taskTitle}
-          </Text>
-        </View>
+        {/* Exact Reference Copy */}
+        <Text className="font-black-display text-xl text-foreground text-center leading-snug px-2">
+          Great job! You crushed{'\n'}today’s task 🎉
+        </Text>
       </View>
 
-      {/* Bottom White Tactile "Done" Button — Exact Dribbble Screen 2 */}
+      {/* Bottom White Tactile "Done" Button — Exact Reference Left Phone */}
       <View
         style={{ paddingBottom: Math.max(insets.bottom + 16, 28) }}
         className="px-5"
@@ -192,7 +219,7 @@ export function CelebrationOverlay({
           size="lg"
           onPress={onDone}
           className="w-full rounded-xl bg-surface border-b-[4px] border-border"
-          textClassName="font-display text-base text-foreground"
+          textClassName="font-display text-base text-xp-text"
         >
           Done
         </Button>

@@ -93,12 +93,11 @@ export function StreakCounter({
   };
 
   return (
-    <Card size="sm" className={cn('px-2.5 py-3 rounded-xl', className)}>
+    <Card size="sm" className={cn('px-2 py-2.5 rounded-xl', className)}>
       <View className="flex-row items-center justify-between">
         {weekStreak.map((day) => {
           const isSelected = day.dayKey === selectedDayKey;
           const isMissed = day.status === 'missed';
-          const isCompleted = day.status === 'completed';
 
           return (
             <Pressable
@@ -111,20 +110,17 @@ export function StreakCounter({
               accessibilityLabel={`${day.weekday} ${day.dayNumber}`}
               accessibilityState={{ selected: isSelected }}
               className={cn(
-                'flex-1 items-center justify-center rounded-pill py-2 mx-0.5 gap-1.5',
+                'flex-1 items-center justify-center rounded-pill py-1.5 mx-0.5 gap-1.5',
                 isSelected && 'bg-info-soft border border-info-border',
-                !isSelected && isMissed && 'bg-danger-soft/75',
-                !isSelected && isCompleted && 'bg-success-soft/65'
+                !isSelected && isMissed && 'bg-danger-soft/75'
               )}
             >
               <Text
                 className={cn(
                   'font-display text-xs',
-                  isSelected
+                  isSelected || isMissed
                     ? 'text-foreground'
-                    : isMissed
-                      ? 'text-foreground'
-                      : 'text-foreground-secondary'
+                    : 'text-foreground-secondary'
                 )}
               >
                 {day.dayNumber}

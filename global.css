@@ -1,0 +1,256 @@
+@import 'tailwindcss';
+@import 'uniwind';
+
+/* ==========================================================================
+   TickUp Design System — Single Source of Truth (Tailwind CSS v4 + Uniwind)
+   Extracted 1:1 from TickUp – Gamified Productivity Mobile App (Orenji Studio)
+   ========================================================================== */
+
+@theme {
+  /* Typography — Rounded Geometric Sans (Nunito via @expo-google-fonts/nunito) */
+  --font-sans: 'Nunito_500Medium';
+  --font-body-regular: 'Nunito_400Regular';
+  --font-body: 'Nunito_500Medium';
+  --font-body-semibold: 'Nunito_600SemiBold';
+  --font-heading: 'Nunito_700Bold';
+  --font-display: 'Nunito_800ExtraBold';
+  --font-black-display: 'Nunito_900Black';
+
+  /* Type Scale */
+  --text-2xs: 10px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 26px;
+  --text-3xl: 32px;
+  --text-4xl: 38px;
+
+  /* Line Heights */
+  --leading-tight: 1.15;
+  --leading-snug: 1.25;
+  --leading-normal: 1.4;
+  --leading-relaxed: 1.55;
+
+  /* Radii — Soft, Tactile, Toy-like Proportions */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-2xl: 26px;
+  --radius-sheet: 30px;
+  --radius-pill: 9999px;
+
+  /* Semantic Spacing Scale */
+  --spacing-screen-x: 18px;
+  --spacing-card-p: 14px;
+  --spacing-section-gap: 14px;
+  --spacing-item-gap: 10px;
+}
+
+@layer theme {
+  :root {
+    /* ----------------------------------------------------------------------
+       LIGHT THEME — Exact Pixel-Matched TickUp Daylight Palette
+       ---------------------------------------------------------------------- */
+    @variant light {
+      /* Screen & Canvas Backgrounds */
+      --color-background: #BCDC3C;
+      --color-home-gradient-start: #BCDC3C;
+      --color-home-gradient-mid: #CBE466;
+      --color-home-gradient-end: #DCE89C;
+      --color-create-bg: #F8FCC8;
+      --color-celebration-bg: #E4F8B8;
+      --color-celebration-ray: #EEF9D0;
+      --color-canvas-subtle: #F7FBE2;
+      --color-drawer-bg: #FBFDE9;
+
+      /* Card & Elevated Surfaces */
+      --color-surface: #FFFFFF;
+      --color-surface-elevated: #FFFFFF;
+      --color-surface-muted: #F3F6EC;
+      --color-surface-pressed: #EAF0DD;
+      --color-backdrop: rgba(24, 32, 16, 0.42);
+
+      /* Borders & Hairlines */
+      --color-border: #E8EDD8;
+      --color-border-subtle: #EEF1E4;
+      --color-border-strong: #E0BC2C;
+
+      /* Primary Tactile Golden-Amber Controls */
+      --color-primary: #F4D048;
+      --color-primary-bright: #F4DC48;
+      --color-primary-bevel: #D6B224;
+      --color-primary-highlight: #FCF0C4;
+      --color-primary-foreground: #3B310E;
+      --color-primary-disabled: #F4EAA0;
+      --color-primary-disabled-foreground: #B8B072;
+
+      /* Secondary, Accent & Gamification XP/Coins */
+      --color-secondary: #8CC63F;
+      --color-secondary-soft: #E6F5CC;
+      --color-accent: #FC8C08;
+      --color-accent-bevel: #DD7200;
+      --color-accent-soft: #FFF0DC;
+      --color-xp: #F2B629;
+      --color-xp-ring: #D99316;
+      --color-xp-track: #FCF0C4;
+      --color-xp-fill: #F4D468;
+      --color-xp-text: #807014;
+
+      /* Typography / Ink */
+      --color-foreground: #1E2414;
+      --color-foreground-secondary: #646E57;
+      --color-muted: #99A28D;
+      --color-on-hero: #FFFFFF;
+      --color-on-dark: #FFFFFF;
+
+      /* Priority Pills & Semantic Status */
+      --color-priority-high-bg: #FCECEB;
+      --color-priority-high-text: #D95858;
+      --color-priority-normal-bg: #FCF4D8;
+      --color-priority-normal-text: #C48E1D;
+      --color-priority-low-bg: #E4F4D0;
+      --color-priority-low-text: #51A344;
+
+      --color-success: #58CC82;
+      --color-success-soft: #E4F8EC;
+      --color-danger: #DF4A2B;
+      --color-danger-soft: #FCE8E0;
+      --color-info: #3B8AF0;
+      --color-info-soft: #D8ECFC;
+      --color-info-border: #8EC3F6;
+
+      /* Task & Form Icon Pastel Tiles */
+      --color-tile-sky: #E3F3FD;
+      --color-tile-sky-icon: #3698E8;
+      --color-tile-lavender: #EFEAFF;
+      --color-tile-lavender-icon: #7A63D8;
+      --color-tile-mint: #E5F6E4;
+      --color-tile-mint-icon: #49AD5A;
+      --color-tile-peach: #FFF0DF;
+      --color-tile-peach-icon: #F28C28;
+      --color-tile-rose: #FDE8EE;
+      --color-tile-rose-icon: #E06384;
+      --color-tile-coral: #F4BEB4;
+
+      /* Checkboxes, Calendar Rings, Mascot Bubble & Shadow */
+      --color-check-idle-bg: #F1F5EE;
+      --color-check-idle-border: #DDE7D5;
+      --color-check-idle-icon: #55B875;
+      --color-ring-empty: #DCE2D6;
+      --color-speech-bubble: #BCE0FB;
+      --color-shadow: #4B5920;
+
+      /* Celebration Confetti Tokens */
+      --color-confetti-1: #4ADE80;
+      --color-confetti-2: #D946EF;
+      --color-confetti-3: #38BDF8;
+      --color-confetti-4: #FB923C;
+      --color-confetti-5: #FACC15;
+    }
+
+    /* ----------------------------------------------------------------------
+       DARK THEME — Cozy Moonlight Garden Palette (100% Token Parity)
+       ---------------------------------------------------------------------- */
+    @variant dark {
+      /* Screen & Canvas Backgrounds */
+      --color-background: #1B2A14;
+      --color-home-gradient-start: #1D2E15;
+      --color-home-gradient-mid: #172411;
+      --color-home-gradient-end: #111B0D;
+      --color-create-bg: #1B2012;
+      --color-celebration-bg: #1A2814;
+      --color-celebration-ray: #23361B;
+      --color-canvas-subtle: #141D10;
+      --color-drawer-bg: #172013;
+
+      /* Card & Elevated Surfaces */
+      --color-surface: #222C1B;
+      --color-surface-elevated: #283420;
+      --color-surface-muted: #2D3A24;
+      --color-surface-pressed: #334229;
+      --color-backdrop: rgba(6, 10, 4, 0.72);
+
+      /* Borders & Hairlines */
+      --color-border: #34432A;
+      --color-border-subtle: #2C3923;
+      --color-border-strong: #F4D048;
+
+      /* Primary Tactile Golden-Amber Controls */
+      --color-primary: #F4D048;
+      --color-primary-bright: #ECCE42;
+      --color-primary-bevel: #BC9916;
+      --color-primary-highlight: #3D3418;
+      --color-primary-foreground: #1E1907;
+      --color-primary-disabled: #4B4624;
+      --color-primary-disabled-foreground: #8F8858;
+
+      /* Secondary, Accent & Gamification XP/Coins */
+      --color-secondary: #9AD94B;
+      --color-secondary-soft: #24381A;
+      --color-accent: #FF9A24;
+      --color-accent-bevel: #C96800;
+      --color-accent-soft: #3F2A12;
+      --color-xp: #F6C33D;
+      --color-xp-ring: #D49519;
+      --color-xp-track: #38321B;
+      --color-xp-fill: #F4D048;
+      --color-xp-text: #F5D65E;
+
+      /* Typography / Ink */
+      --color-foreground: #F4F8EC;
+      --color-foreground-secondary: #B2C1A3;
+      --color-muted: #7B8C6C;
+      --color-on-hero: #F4F8EC;
+      --color-on-dark: #FFFFFF;
+
+      /* Priority Pills & Semantic Status */
+      --color-priority-high-bg: #422124;
+      --color-priority-high-text: #FF8D8D;
+      --color-priority-normal-bg: #3F3418;
+      --color-priority-normal-text: #FAD564;
+      --color-priority-low-bg: #1F3921;
+      --color-priority-low-text: #7EE38D;
+
+      --color-success: #4ADE80;
+      --color-success-soft: #193624;
+      --color-danger: #F87171;
+      --color-danger-soft: #40201C;
+      --color-info: #60A5FA;
+      --color-info-soft: #1C3454;
+      --color-info-border: #3B74BC;
+
+      /* Task & Form Icon Pastel Tiles */
+      --color-tile-sky: #1D354A;
+      --color-tile-sky-icon: #6CC0FF;
+      --color-tile-lavender: #2D2649;
+      --color-tile-lavender-icon: #B09EFF;
+      --color-tile-mint: #1E3724;
+      --color-tile-mint-icon: #77DE87;
+      --color-tile-peach: #422C18;
+      --color-tile-peach-icon: #FFA94D;
+      --color-tile-rose: #44212C;
+      --color-tile-rose-icon: #FF8FAB;
+      --color-tile-coral: #4A2D28;
+
+      /* Checkboxes, Calendar Rings, Mascot Bubble & Shadow */
+      --color-check-idle-bg: #2C3824;
+      --color-check-idle-border: #3E4F33;
+      --color-check-idle-icon: #66D188;
+      --color-ring-empty: #3C4B32;
+      --color-speech-bubble: #2B4E73;
+      --color-shadow: #000000;
+
+      /* Celebration Confetti Tokens */
+      --color-confetti-1: #4ADE80;
+      --color-confetti-2: #E879F9;
+      --color-confetti-3: #38BDF8;
+      --color-confetti-4: #FB923C;
+      --color-confetti-5: #FACC15;
+    }
+  }
+}
